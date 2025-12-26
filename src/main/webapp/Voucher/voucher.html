@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voucher Sàn</title>
+    <link rel="stylesheet" type="text/css" href="css/voucher.css">
+</head>
+<body>
+    <div class="voucher-container">
+        <div class="voucher-card">
+            <div class="voucher-discount">50%</div>
+            <div class="voucher-info">
+                <div class="voucher-title">Giảm 50% đơn hàng</div>
+                <div class="voucher-desc">Cho đơn từ 500K</div>
+                <span class="voucher-code">SALE50</span>
+                <div class="voucher-expiry">HSD: 31/12/2025</div>
+            </div>
+            <button class="save-btn" onclick="saveVoucher(this, 'SALE50')">Lưu</button>
+        </div>
+
+        <div class="voucher-card">
+            <div class="voucher-discount">100K</div>
+            <div class="voucher-info">
+                <div class="voucher-title">Giảm 100K</div>
+                <div class="voucher-desc">Cho đơn từ 1 Triệu</div>
+                <span class="voucher-code">GIAM100</span>
+                <div class="voucher-expiry">HSD: 15/11/2025</div>
+            </div>
+            <button class="save-btn" onclick="saveVoucher(this, 'GIAM100')">Lưu</button>
+        </div>
+
+        <div class="voucher-card">
+            <div class="voucher-discount">30%</div>
+            <div class="voucher-info">
+                <div class="voucher-title">Giảm 30% Freeship</div>
+                <div class="voucher-desc">Không tối thiểu</div>
+                <span class="voucher-code">FREESHIP30</span>
+                <div class="voucher-expiry">HSD: 10/12/2025</div>
+            </div>
+            <button class="save-btn" onclick="saveVoucher(this, 'FREESHIP30')">Lưu</button>
+        </div>
+
+        <div class="voucher-card">
+            <div class="voucher-discount">200K</div>
+            <div class="voucher-info">
+                <div class="voucher-title">Giảm 200K VIP</div>
+                <div class="voucher-desc">Cho đơn từ 2 Triệu</div>
+                <span class="voucher-code">VIP200</span>
+                <div class="voucher-expiry">HSD: 31/10/2025</div>
+            </div>
+            <button class="save-btn" onclick="saveVoucher(this, 'VIP200')">Lưu</button>
+        </div>
+
+        <div class="voucher-card">
+            <div class="voucher-discount">15%</div>
+            <div class="voucher-info">
+                <div class="voucher-title">Giảm 15% mới</div>
+                <div class="voucher-desc">Khách hàng mới</div>
+                <span class="voucher-code">NEW15</span>
+                <div class="voucher-expiry">HSD: 30/11/2025</div>
+            </div>
+            <button class="save-btn" onclick="saveVoucher(this, 'NEW15')">Lưu</button>
+        </div>
+    </div>
+
+    <script src="js/voucher.js">
+       
+    </script>
+</body>
+</html>

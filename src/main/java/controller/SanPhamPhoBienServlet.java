@@ -1,0 +1,63 @@
+
+package controller;
+
+import DAO.SanPhamPhoBienDAO;
+import model.SanPham;
+
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet("/sanphamphobien")
+public class SanPhamPhoBienServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+    private SanPhamPhoBienDAO sanPhamPhoBienDAO;
+
+    @Override
+    public void init() {
+        sanPhamPhoBienDAO = new SanPhamPhoBienDAO();
+    }
+
+    public SanPhamPhoBienServlet() {
+        super();
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        processRequest(request, response);
+    }
+
+    private void processRequest(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        request.setCharacterEncoding("UTF-8");
+
+        // Lấy danh sách sản phẩm phổ biến từ DAO
+        int limit = 50;
+        List<SanPham> listSPPhoBien = sanPhamPhoBienDAO.getSanPhamPhoBien(limit);
+
+       
+        request.setAttribute("listSanPham", listSPPhoBien);
+        
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/product/sanphamphobien/sanphamphobien.jsp");
+        try {
+            dispatcher.forward(request, response);
+        } catch (ServletException | IOException e) {
+             System.err.println("Lỗi khi chuyển tiếp đến JSP: " + e.getMessage());
+             e.printStackTrace();
+             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Lỗi khi tải trang sản phẩm.");
+        }
+    }
+}

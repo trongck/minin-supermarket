@@ -1,0 +1,41 @@
+/* Nền gradient cho toàn trang */
+body {
+  background: linear-gradient(to right, #fdfbfb, #ebedee);
+}
+
+/* Hiệu ứng khi hover card */
+.product-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(230, 57, 70, 0.05);
+  transform: rotate(25deg);
+  transition: all 0.5s ease;
+}
+
+.product-card:hover::after {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hiệu ứng cho tên sản phẩm */
+.product-name {
+  margin-top: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.product-card:hover .product-name {
+  color: #e63946; /* Đỏ khi hover */
+}
